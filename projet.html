@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un Projet - HelpHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <span class="logo-text">HelpHub</span>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="projets.html" class="nav-link">Mes Projets</a>
+          </li>
+          <li class="nav-item">
+            <a href="logout.html" class="nav-link">Se Déconnecter</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Project Creation Form -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-container">
+        <h2 class="form-title">Créer un Nouveau Projet</h2>
+        <form id="create-project-form">
+          <div class="form-group">
+            <label class="form-label" for="project-title">Titre du Projet</label>
+            <input type="text" id="project-title" name="title" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-description">Description</label>
+            <textarea id="project-description" name="description" class="form-textarea" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-goal">Objectif (en €)</label>
+            <input type="number" id="project-goal" name="goal" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-category">Catégorie</label>
+            <select id="project-category" name="category" class="form-select">
+              <option value="education">Éducation</option>
+              <option value="santé">Santé</option>
+              <option value="environnement">Environnement</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="project-image">Image du Projet (URL)</label>
+            <input type="url" id="project-image" name="image" class="form-input">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Créer le projet</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script should be placed HERE, at the end of the body -->
+  <script>
+    document.getElementById('create-project-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const newProject = {
+        id: Date.now(), // Generate a unique ID
+        title: document.getElementById('project-title').value,
+        description: document.getElementById('project-description').value,
+        goal: parseFloat(document.getElementById('project-goal').value),
+        category: document.getElementById('project-category').value,
+        image: document.getElementById('project-image').value || 'https://source.unsplash.com/random/600x400/?charity',
+        currentAmount: 0, // New projects start with 0 donations
+        targetAmount: parseFloat(document.getElementById('project-goal').value)
+      };
+
+      // Get existing projects from localStorage or create empty array
+      let projects = JSON.parse(localStorage.getItem('projects')) || [];
+      
+      // Add new project
+      projects.push(newProject);
+      
+      // Save back to localStorage
+      localStorage.setItem('projects', JSON.stringify(projects));
+      
+      // Redirect to projects page
+      window.location.href = 'projets.html';
+    });
+  </script>
+</body>
+</html>
