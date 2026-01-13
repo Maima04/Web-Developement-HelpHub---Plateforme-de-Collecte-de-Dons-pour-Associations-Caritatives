@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - HelpHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="inscription.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-hands-helping logo-icon"></i>
+          <span class="logo-text">HelpHub</span>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a href="projets.html" class="nav-link">Projets</a>
+          </li>
+          <li class="nav-item">
+            <a href="inscription.html" class="nav-link active">Inscription</a>
+          </li>
+          <li class="nav-item">
+            <a href="connexion.html" class="nav-link">Connexion</a>
+          </li>
+        </ul>
+        <button class="hamburger">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Registration Form Section -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-container">
+        <h2 class="form-title">Créer un compte</h2>
+        
+        <!-- User Type Selection -->
+        <div class="user-types">
+          <div class="user-type active" id="donateur-type" onclick="switchForm('donateur')">
+            <i class="fas fa-user"></i> Donateur
+          </div>
+          <div class="user-type" id="association-type" onclick="switchForm('association')">
+            <i class="fas fa-users"></i> Association
+          </div>
+        </div>
+        
+        <!-- Donor Registration Form -->
+        <form id="donateur-form" class="registration-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-firstname" class="form-label">Prénom</label>
+              <input type="text" id="donor-firstname" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="donor-lastname" class="form-label">Nom</label>
+              <input type="text" id="donor-lastname" class="form-input" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="donor-email" class="form-label">Email</label>
+            <input type="email" id="donor-email" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="donor-phone" class="form-label">Téléphone</label>
+            <input type="tel" id="donor-phone" class="form-input">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-password" class="form-label">Mot de passe</label>
+              <input type="password" id="donor-password" class="form-input" required>
+              <small>Le mot de passe doit contenir au moins 8 caractères</small>
+            </div>
+            <div class="form-group">
+              <label for="donor-confirm-password" class="form-label">Confirmer le mot de passe</label>
+              <input type="password" id="donor-confirm-password" class="form-input" required>
+            </div>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="donor-terms" class="form-check-input" required>
+            <label for="donor-terms">J'accepte les <a href="#">termes et conditions</a> et la <a href="#">politique de confidentialité</a></label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">S'inscrire en tant que donateur</button>
+          
+          <div id="donor-form-message" class="form-message"></div>
+        </form>
+        
+        <!-- Association Registration Form -->
+        <form id="association-form" class="registration-form" style="display: none;">
+          <div class="form-group">
+            <label for="association-name" class="form-label">Nom de l'association</label>
+            <input type="text" id="association-name" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="association-registration" class="form-label">Numéro d'enregistrement</label>
+            <input type="text" id="association-registration" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="association-description" class="form-label">Description de l'association</label>
+            <textarea id="association-description" class="form-textarea" required></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="association-email" class="form-label">Email</label>
+              <input type="email" id="association-email" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="association-phone" class="form-label">Téléphone</label>
+              <input type="tel" id="association-phone" class="form-input" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="association-address" class="form-label">Adresse</label>
+            <input type="text" id="association-address" class="form-input" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="association-password" class="form-label">Mot de passe</label>
+              <input type="password" id="association-password" class="form-input" required>
+              <small>Le mot de passe doit contenir au moins 8 caractères</small>
+            </div>
+            <div class="form-group">
+              <label for="association-confirm-password" class="form-label">Confirmer le mot de passe</label>
+              <input type="password" id="association-confirm-password" class="form-input" required>
+            </div>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="association-terms" class="form-check-input" required>
+            <label for="association-terms">J'accepte les <a href="#">termes et conditions</a> et la <a href="#">politique de confidentialité</a></label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">S'inscrire en tant qu'association</button>
+          
+          <div id="association-form-message" class="form-message"></div>
+        </form>
+        
+        <p class="text-center mt-4">Vous avez déjà un compte ? <a href="connexion.html">Connectez-vous</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3 class="footer-title">HelpHub</h3>
+          <p>Une plateforme de collecte de dons pour les associations caritatives afin de financer des projets d'aide aux personnes nécessiteuses.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Liens rapides</h3>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="index.html">Accueil</a></li>
+            <li class="footer-link"><a href="projets.html">Projets</a></li>
+            <li class="footer-link"><a href="inscription.html">Inscription</a></li>
+            <li class="footer-link"><a href="connexion.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Contact</h3>
+          <div class="contact-info">
+            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <span>41 Avenue de la Liberté, Tunis</span>
+          </div>
+          <div class="contact-info">
+            <i class="fas fa-phone contact-icon"></i>
+            <span>+216 71 123 456</span>
+          </div>
+          <div class="contact-info">
+            <i class="fas fa-envelope contact-icon"></i>
+            <span>contact@helphub.org</span>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Newsletter</h3>
+          <p>Inscrivez-vous pour recevoir nos actualités</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Votre email" required>
+            <button type="submit" class="newsletter-btn">S'abonner</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HelpHub. Tous droits réservés. | Mini-projet Programmation Web2</p>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>

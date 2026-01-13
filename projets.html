@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets - HelpHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-hands-helping logo-icon"></i>
+          <span class="logo-text">HelpHub</span>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a href="projets.html" class="nav-link active">Projets</a>
+          </li>
+          <li class="nav-item">
+            <a href="inscription.html" class="nav-link">Inscription</a>
+          </li>
+          <li class="nav-item">
+            <a href="connexion.html" class="nav-link">Connexion</a>
+          </li>
+        </ul>
+        <button class="hamburger">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="projects-list">
+    <div class="container">
+      <div class="projects-header">
+        <h1 class="section-title">Projets à soutenir</h1>
+        <a href="projet.html" class="btn btn-add-project">
+          <i class="fas fa-plus"></i> Ajouter un projet
+        </a>
+      </div>
+
+      <!-- Filters and Search -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="education">Éducation</button>
+        <button class="filter-btn" data-filter="health">Santé</button>
+        <button class="filter-btn" data-filter="food">Alimentaire</button>
+        <button class="filter-btn" data-filter="environment">Environnement</button>
+        
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Rechercher un projet...">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      
+      <!-- Projects Grid -->
+      <div class="project-cards" id="projects-container">
+        <!-- Projects will be loaded dynamically with JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3 class="footer-title">HelpHub</h3>
+          <p>Une plateforme de collecte de dons pour les associations caritatives afin de financer des projets d'aide aux personnes nécessiteuses.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Liens rapides</h3>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="index.html">Accueil</a></li>
+            <li class="footer-link"><a href="projets.html">Projets</a></li>
+            <li class="footer-link"><a href="inscription.html">Inscription</a></li>
+            <li class="footer-link"><a href="connexion.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Contact</h3>
+          <div class="contact-info">
+            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <span>41 Avenue de la Liberté, Tunis</span>
+          </div>
+          <div class="contact-info">
+            <i class="fas fa-phone contact-icon"></i>
+            <span>+216 71 123 456</span>
+          </div>
+          <div class="contact-info">
+            <i class="fas fa-envelope contact-icon"></i>
+            <span>contact@helphub.org</span>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3 class="footer-title">Newsletter</h3>
+          <p>Inscrivez-vous pour recevoir nos actualités</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Votre email" required>
+            <button type="submit" class="newsletter-btn">S'abonner</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 HelpHub. Tous droits réservés. | Mini-projet Programmation Web2</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector(".nav-menu");
+    
+    hamburger.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+    
+    // Sample project data with exactly 6 projects
+    let projects = [
+      {
+        id: 1,
+        title: "Accès à l'éducation pour tous",
+        description: "Financement de fournitures scolaires pour 200 enfants défavorisés dans les zones rurales.",
+        currentAmount: 7500,
+        targetAmount: 10000,
+        category: "education",
+        image: "images/education.jpg"
+      },
+      {
+        id: 2,
+        title: "Aide alimentaire d'urgence",
+        description: "Distribution de paniers alimentaires à 150 familles en situation de précarité.",
+        currentAmount: 3600,
+        targetAmount: 8000,
+        category: "food",
+        image: "images/food.jpg"
+      },
+      {
+        id: 3,
+        title: "Centre médical mobile",
+        description: "Financement d'une unité médicale mobile pour desservir les zones isolées du pays.",
+        currentAmount: 12000,
+        targetAmount: 20000,
+        category: "health",
+        image: "images/health.jpg"
+      },
+      {
+        id: 4,
+        title: "Projet de reforestation",
+        description: "Planter 5000 arbres pour lutter contre la déforestation et l'érosion des sols.",
+        currentAmount: 2800,
+        targetAmount: 6000,
+        category: "environment",
+        image: "images/environment.jpg"
+      },
+      {
+        id: 5,
+        title: "Équipement pour une école rurale",
+        description: "Doter une école rurale d'équipements informatiques pour lutter contre la fracture numérique.",
+        currentAmount: 4200,
+        targetAmount: 7500,
+        category: "education",
+        image: "images/school.jpg"
+      },
+      {
+        id: 6,
+        title: "Campagne de vaccination",
+        description: "Organiser une campagne de vaccination contre les maladies infantiles dans les régions défavorisées.",
+        currentAmount: 5500,
+        targetAmount: 9000,
+        category: "health",
+        image: "images/vaccine.jpg"
+      }
+    ];
+    
+    function displayProjects(projectsToDisplay) {
+      const container = document.getElementById('projects-container');
+      container.innerHTML = '';
+      
+      projectsToDisplay.forEach(project => {
+        const progress = (project.currentAmount / project.targetAmount) * 100;
+        
+        container.innerHTML += `
+          <div class="project-card" data-category="${project.category}">
+            <img src="${project.image}" alt="${project.title}" class="project-image">
+            <div class="project-content">
+              <h3 class="project-title">${project.title}</h3>
+              <p class="project-description">${project.description}</p>
+              <div class="project-progress">
+                <div class="progress-bar" style="width: ${progress}%"></div>
+              </div>
+              <div class="project-stats">
+                <span class="current-amount">${project.currentAmount} DT</span>
+                <span class="target-amount">${project.targetAmount} DT</span>
+              </div>
+              <a href="details_projet.html?id=${project.id}" class="btn btn-primary">Contribuer</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Initial display
+    displayProjects(projects);
+
+    // Filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const filter = this.dataset.filter;
+        if (filter === 'all') {
+          displayProjects(projects);
+        } else {
+          const filtered = projects.filter(p => p.category === filter);
+          displayProjects(filtered);
+        }
+      });
+    });
+
+    // Search functionality
+    document.querySelector('.search-btn').addEventListener('click', function() {
+      const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+      const filtered = projects.filter(p => 
+        p.title.toLowerCase().includes(searchTerm) || 
+        p.description.toLowerCase().includes(searchTerm)
+      );
+      displayProjects(filtered);
+    });
+  </script>
+</body>
+</html>
